@@ -1,0 +1,351 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Prompt:wght@300;400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, #173a36 0%, #0a201f 42%, #061313 100%);
+  color: #f4ead4;
+  font-family: 'Prompt', sans-serif;
+}
+
+.background-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  background: #b2d8b0;
+  filter: blur(180px);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.heading {
+  position: absolute;
+  z-index: 2;
+  top: 35px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: #d3b97c;
+}
+
+h1 {
+  margin-top: 5px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 6vw, 65px);
+  font-weight: 400;
+  letter-spacing: 12px;
+  color: #f4ead4;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  opacity: 0.65;
+}
+
+#scene-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#scene-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.message {
+  position: absolute;
+  z-index: 2;
+  bottom: 110px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  pointer-events: none;
+}
+
+.message p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #e6d6ae;
+}
+
+.message-star {
+  color: #e8c878;
+  font-size: 17px;
+}
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  bottom: 45px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 15px;
+}
+
+button {
+  padding: 9px 18px;
+  color: #f4ead4;
+  background: rgba(15, 39, 34, 0.8);
+  border: 1px solid rgba(219, 193, 132, 0.45);
+  border-radius: 30px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover {
+  background: rgba(184, 151, 83, 0.3);
+  border-color: #e7cf93;
+}
+
+.hint {
+  position: absolute;
+  z-index: 2;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.45);
+  pointer-events: none;
+}
+
+@media(max-width: 600px) {
+  .heading {
+    top: 25px;
+  }
+
+  h1 {
+    letter-spacing: 6px;
+  }
+
+  .message {
+    bottom: 145px;
+  }
+
+  .message p {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .controls {
+    bottom: 55px;
+  }
+
+  button {
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+}
+
+/* =================================
+   GAME SCREEN
+================================= */
+
+.hidden {
+  display: none !important;
+}
+
+.game-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background:
+    radial-gradient(circle at center, #173c37, #061513 75%);
+  color: #fff4dc;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.game-label {
+  color: #d9b86f;
+  letter-spacing: 5px;
+  font-size: 10px;
+}
+
+.game-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(23px, 4vw, 38px);
+  font-weight: 400;
+  letter-spacing: 4px;
+}
+
+.game-stats {
+  display: flex;
+  gap: 25px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  flex-wrap: wrap;
+}
+
+.game-stats div {
+  display: flex;
+  flex-direction: column;
+  color: #b9c8b9;
+}
+
+.game-stats strong {
+  color: #f7d78b;
+  font-size: 22px;
+  margin-top: 5px;
+}
+
+#gameArena {
+  position: relative;
+  flex: 1;
+  min-height: 250px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 20px auto;
+  overflow: hidden;
+  border: 1px solid rgba(235, 214, 161, 0.2);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(36, 95, 76, 0.3), transparent 55%),
+    linear-gradient(135deg, rgba(8, 30, 27, 0.8), rgba(4, 15, 17, 0.95));
+  box-shadow: inset 0 0 80px rgba(0,0,0,0.35);
+  cursor: crosshair;
+}
+
+#gameMessage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255,255,255,0.7);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3vw, 30px);
+  letter-spacing: 4px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hit-circle {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid #f7d78b;
+  background: radial-gradient(circle, #b94d60, #682432);
+  box-shadow: 0 0 18px rgba(255, 198, 112, 0.5);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  z-index: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  animation: popIn 0.18s ease-out;
+}
+
+.hit-circle::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 3px solid #fff0bf;
+  border-radius: 50%;
+  animation: approach 1.35s linear forwards;
+}
+
+.hit-circle::after {
+  content: "✦";
+  position: absolute;
+  color: #fff1c4;
+  font-size: 13px;
+  top: 2px;
+  right: 2px;
+}
+
+@keyframes approach {
+  from { transform: scale(1.6); opacity: 1; }
+  to { transform: scale(0.55); opacity: 0.3; }
+}
+
+@keyframes popIn {
+  from { transform: translate(-50%, -50%) scale(0.3); }
+  to { transform: translate(-50%, -50%) scale(1); }
+}
+
+.game-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.game-help {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+}
+
+.hit-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font-weight: bold;
+  font-size: 20px;
+  color: #ffe5a0;
+  animation: floatUp 0.65s forwards;
+  z-index: 5;
+}
+
+@keyframes floatUp {
+  to {
+    opacity: 0;
+    margin-top: -45px;
+  }
+}
+
+@media(max-width: 600px) {
+  .game-screen {
+    padding: 14px;
+  }
+
+  .game-stats {
+    gap: 12px;
+  }
+
+  .game-stats strong {
+    font-size: 17px;
+  }
+}

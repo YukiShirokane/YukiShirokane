@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Wish | Christmas Tree</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <header class="heading">
+    <p class="eyebrow">A LITTLE CHRISTMAS MAGIC</p>
+    <h1>WINTER WISH</h1>
+    <p class="subtitle">A peaceful winter night</p>
+  </header>
+
+  <main id="scene-container"></main>
+
+  <div class="message">
+    <span class="message-star">✦</span>
+    <p>MAY YOUR DAYS BE FILLED WITH LIGHT</p>
+    <span class="message-star">✦</span>
+  </div>
+
+  <div class="controls">
+    <button id="rotateBtn">หยุดหมุน</button>
+    <button id="lightBtn">เปลี่ยนสีไฟ</button>
+    <button id="snowBtn">เปิด / ปิด หิมะ</button>
+
+<button id="gameBtn">🎮 PLAY OSU MODE</button>
+
+  </div>
+
+  <p class="hint">ลากเมาส์เพื่อหมุน · เลื่อนเมาส์เพื่อซูม</p>
+
+  <script type="module" src="script.js"></script>
+
+<section id="gameScreen" class="game-screen hidden">
+
+  <div class="game-header">
+    <div>
+      <p class="game-label">WINTER BEAT</p>
+      <h2>CHRISTMAS RHYTHM</h2>
+    </div>
+
+    <div class="game-stats">
+      <div>SCORE <strong id="score">0</strong></div>
+      <div>COMBO <strong id="combo">0</strong></div>
+      <div>ACCURACY <strong id="accuracy">100%</strong></div>
+    </div>
+  </div>
+
+  <div id="gameArena">
+    <div id="gameMessage">PRESS START TO PLAY</div>
+    <div id="hitEffects"></div>
+  </div>
+
+  <div class="game-footer">
+    <button id="startGame">START GAME</button>
+    <button id="backTree">← BACK TO TREE</button>
+  </div>
+
+  <div class="game-help">
+    กดวงกลมเมื่อวงแหวนด้านนอกเคลื่อนเข้ามาพอดี
+  </div>
+
+</section>
+
+</body>
+</html>
